@@ -1,0 +1,395 @@
+/* --- 1. Importar Fuentes y Variables (Buenas Prácticas) --- */
+
+/* Importamos las fuentes que elegimos desde Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    /* Paleta de colores "sofisticada" */
+    --color-primario: #005A9C; /* Azul médico */
+    --color-texto: #333333;      /* Gris oscuro para texto */
+    --color-fondo: #FFFFFF;      /* Blanco */
+    --color-fondo-secundario: #F9F9F9; /* Gris muy claro */
+    --fuente-titulos: 'Montserrat', sans-serif;
+    --fuente-cuerpo: 'Open Sans', sans-serif;
+}
+
+/* --- 2. Reset Básico y Estilos Generales --- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Esta es una SÚPER buena práctica */
+}
+
+html {
+    scroll-behavior: smooth; /* Para el desplazamiento suave */
+}
+
+body {
+    font-family: var(--fuente-cuerpo);
+    color: var(--color-texto);
+    background-color: var(--color-fondo);
+}
+
+section {
+    /* Damos espacio a cada sección */
+    padding: 60px 20px;
+    min-height: 40vh; /* Alto mínimo para que se vea el scroll */
+}
+
+.gray-bg {
+    background-color: var(--color-fondo-secundario);
+}
+
+/* --- 3. Estilos de la Barra de Navegación --- */
+
+.main-header {
+    background-color: var(--color-fondo);
+    border-bottom: 1px solid #EEEEEE;
+    position: sticky; /* Hacemos que se quede fija arriba */
+    top: 0;
+    width: 100%;
+    z-index: 1000; /* Para que esté por encima de todo */
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between; /* Espacio entre el logo y el menú */
+    align-items: center;
+    max-width: 1200px; /* Centra el contenido */
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 70px;
+}
+
+.nav-logo {
+    font-family: var(--fuente-titulos);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--color-primario);
+    text-decoration: none;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none; /* Quita los puntos de la lista */
+    gap: 20px; /* Espacio entre elementos del menú */
+}
+
+.nav-link {
+    font-weight: 600;
+    color: var(--color-texto);
+    text-decoration: none;
+    padding: 5px 10px;
+    transition: color 0.3s ease;
+}
+
+.nav-link:hover {
+    color: var(--color-primario);
+}
+
+/* --- 4. Estilos del Menú Hamburguesa (CSS) --- */
+
+.hamburger {
+    display: none; /* Oculto por defecto en escritorio */
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: var(--color-texto);
+    transition: all 0.3s ease-in-out;
+}
+h1, h2{
+    font-family: var(--fuente-titulos);
+    color: var(--color-texto);
+}
+h2
+{
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 40px;
+}
+.hero-section {
+    background: 
+        linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), /* Capa blanca semi-transparente */
+        url('../images/hero.png') no-repeat center center/cover; /* Tu imagen */
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+
+    /* Aseguramos que el color del texto sea visible sobre el fondo */
+    color: var(--color-texto);
+}
+.hero-section h1 {
+    font-size: 3.5rem; /* Título principal muy grande */
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
+.hero-section p {
+    font-size: 1.5rem;
+    font-weight: 300; /* Texto más ligero */
+    color: var(--color-texto);
+    margin-bottom: 30px;
+}
+
+/* Estilo del Botón de "Llamada a la Acción" (CTA) */
+.cta-button {
+    background-color: var(--color-primario);
+    color: var(--color-fondo); /* Texto blanco */
+    font-family: var(--fuente-titulos);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.cta-button:hover {
+    background-color: #004a80; /* Un azul un poco más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Pequeño efecto de "levantar" */
+}
+
+/* --- Estilos de la Sección ABOUT --- */
+.content-section {
+    max-width: 1000px; /* Limita el ancho del contenido */
+    margin: 0 auto; /* Centra el contenido en la página */
+}
+
+.about-container {
+    display: flex;
+    align-items: center; /* Alinea la foto y el texto verticalmente */
+    gap: 40px; /* Espacio entre la foto y el texto */
+}
+
+.about-image {
+    flex-basis: 250px; /* La foto tendrá un tamaño base de 350px */
+    flex-shrink: 0; /* Evita que la foto se encoja */
+}
+
+.about-image img {
+    width: 100%;
+    border-radius: 10px; /* Suaviza los bordes de la foto */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* Sombra sutil */
+}
+
+.about-text p {
+    font-size: 1rem;
+    line-height: 1.6; /* Espacio entre líneas (muy importante para leer) */
+    margin-bottom: 15px;
+}
+
+.credentials-list {
+    list-style: none; /* Quitamos los puntos de la lista */
+    max-width: 800px;
+    margin: 0 auto; /* Centramos la lista */
+}
+
+.credential-item {
+    background-color: var(--color-fondo); /* Fondo blanco */
+    border-left: 5px solid var(--color-primario); /* Acento de color */
+    padding: 20px 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.credential-item:hover {
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.credential-item strong {
+    font-family: var(--fuente-titulos);
+    font-size: 1.2rem;
+    color: var(--color-texto);
+    display: block; /* Hace que ocupe su propia línea */
+    margin-bottom: 5px;
+}
+
+.credential-item p {
+    font-size: 1rem;
+    color: #666; /* Un gris más suave para la institución */
+}
+
+/* --- Estilos de la Sección RESEARCH --- */
+
+.research-container {
+    display: grid;
+    /* Esta línea es magia pura de CSS: */
+    /* Crea columnas que se ajustan solas. */
+    /* - 'repeat(auto-fit...)' : Repite tantas columnas como quepan. */
+    /* - 'minmax(300px, 1fr)' : Cada columna mide MÍNIMO 300px */
+    /* y MÁXIMO 1 fracción (se reparten el espacio). */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Espacio entre las tarjetas */
+}
+
+.research-card {
+    background-color: var(--color-fondo);
+    border: 1px solid #EEEEEE;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.research-card:hover {
+    transform: translateY(-5px); /* Efecto de "levantar" la tarjeta */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.research-card h4 {
+    font-family: var(--fuente-titulos);
+    font-size: 1.3rem;
+    color: var(--color-primario);
+    margin-bottom: 10px;
+}
+
+.research-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.read-more-btn {
+    font-family: var(--fuente-cuerpo);
+    font-weight: 700;
+    color: var(--color-primario);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.read-more-btn:hover {
+    color: #004a80; /* Azul más oscuro */
+    text-decoration: underline;
+}
+
+
+.social-intro {
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: -20px auto 40px auto; /* Sube un poco, centrado, con espacio abajo */
+}
+
+.social-links {
+    display: flex;
+    justify-content: center; /* Centra los íconos horizontalmente */
+    gap: 30px; /* Espacio entre los íconos */
+}
+
+.social-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 60px;  /* Círculo de 60px */
+    height: 60px; /* Círculo de 60px */
+    border-radius: 50%; /* Lo hace un círculo perfecto */
+    text-decoration: none;
+    font-size: 28px; /* Tamaño del ícono de Font Awesome */
+    color: var(--color-fondo); /* Ícono blanco */
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.social-link:hover {
+    transform: translateY(-5px); /* Efecto de levantar al pasar el mouse */
+}
+
+/* Colores de marca  */
+.social-link.instagram {
+    background-color: #E1306C; /* Color oficial de Instagram */
+}
+.social-link.facebook {
+    background-color: #1877F2; /* Color oficial de Facebook */
+}
+.social-link.gmail {
+    background-color: #D14836; /* Color rojo de Gmail/Email */
+}
+.social-link.whatsapp {
+    background-color: #25D366; /* Color oficial de WhatsApp */
+}
+
+/* Estilo de CV*/
+#cv {
+    text-align: center;
+
+}
+
+.cv-intro {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto 40px auto; /* Centrado, con espacio abajo */
+}
+
+/* --- 5. Responsive (Media Query para Móvil) --- */
+
+@media screen and (max-width: 768px) {
+    /* (max-width: 768px) = "Cuando la pantalla sea MÁS PEQUEÑA de 768px" */
+    
+    .hamburger {
+        display: block; /* Mostramos el botón hamburguesa */
+    }
+
+    .nav-menu {
+        /* Ocultamos el menú fuera de la pantalla */
+        position: fixed;
+        right: -100%; /* Lo saca completamente a la derecha */
+        top: 70px; /* Justo debajo del header */
+        flex-direction: column; /* Apila los enlaces verticalmente */
+        background-color: var(--color-fondo);
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-item {
+        margin: 16px 0;
+    }
+
+    /* ESTA es la magia: Cuando JS agregue la clase .active */
+    .nav-menu.active {
+        right: 0; /* Lo trae de vuelta a la pantalla */
+    }
+
+    /* Animación del botón hamburguesa a una 'X' */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0; /* Desaparece la barra del medio */
+    }
+
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .about-container {
+        flex-direction: column; /* Apila la imagen y el texto */
+        text-align: center; /* Centra el texto */
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem; /* Título principal más pequeño */
+    }       
+
+    .hero-section p {
+        font-size: 1.2rem;
+    }
+
+    h2{
+        font-size: 1.8rem;
+    }
+}
